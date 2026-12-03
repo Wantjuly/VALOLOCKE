@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Valolocke</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#0f1923;--panel:#17222d;--panel2:#1d2b38;--line:#2c3b49;--red:#ff4655;--ink:#ece8e1;--mut:#8b97a3;--ok:#17decf;--warn:#f5c451;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.5 Barlow,"Segoe UI",Arial,sans-serif;background-image:linear-gradient(135deg,rgba(255,70,85,.07) 0 12%,transparent 12%),repeating-linear-gradient(90deg,rgba(255,255,255,.015) 0 1px,transparent 1px 48px)}
+.wrap{max-width:1040px;margin:0 auto;padding:20px 16px 60px}
+h1,h2,h3,.d{font-family:Teko,"Arial Narrow",Impact,sans-serif;font-weight:600;margin:0;letter-spacing:.04em;line-height:1}
+h1{font-size:clamp(40px,8vw,68px);text-transform:uppercase}
+h1 b{color:var(--red);font-weight:700}
+h2{font-size:28px;text-transform:uppercase;margin:34px 0 12px;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:10px;height:22px;background:var(--red);transform:skewX(-18deg)}
+.cut{clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%)}
+.lg{display:flex;gap:6px;margin-top:10px}
+.lg .ghost{padding:3px 12px}
+.lg .on{border-color:var(--red);color:var(--red)}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.st{background:var(--panel);border-left:3px solid var(--red);padding:6px 14px}
+.st b{display:block;font:600 30px/1 Teko,Impact,sans-serif}
+.st span{color:var(--mut);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.card{background:var(--panel);border-top:3px solid var(--c,var(--line));padding:12px 14px 16px;position:relative}
+.card.empty{border:1px dashed var(--line);border-top:3px dashed var(--line);background:transparent;color:var(--mut);display:grid;place-items:center;min-height:120px}
+.card .nm{font:700 34px/1 Teko,Impact,sans-serif;text-transform:uppercase}
+.role{color:var(--c);font-size:13px;font-weight:600}
+.row{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12px;color:var(--mut)}
+.row span:first-child{width:78px}
+.pips{display:flex;gap:4px}
+.pips i{width:16px;height:8px;background:var(--line);transform:skewX(-20deg)}
+.pips.a i.on{background:var(--warn)}
+.pips.b i.on{background:var(--ok)}
+.pips.b.w i.on{background:var(--red)}
+.tag{position:absolute;top:10px;right:12px;font:600 14px Teko,Impact,sans-serif;letter-spacing:.08em;padding:1px 8px;background:var(--red);color:#fff}
+.tag.w{background:var(--warn);color:#0f1923}
+.panel{background:var(--panel);padding:18px 18px 22px}
+.lbl{color:var(--mut);font-size:13px;margin:16px 0 8px}
+.lbl:first-child{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+button,select,input{font:inherit;color:var(--ink)}
+.chip{--c:var(--line);background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--c);padding:5px 12px;cursor:pointer;font-weight:600}
+.chip:hover:not(:disabled){background:#243545}
+.chip.on{background:var(--red);border-color:var(--red);color:#fff}
+.chip.ok.on{background:var(--ok);border-color:var(--ok);color:#0f1923}
+.chip.own{opacity:.45}
+.chip:disabled{opacity:.35;cursor:not-allowed}
+.chip small{font-size:11px;color:inherit;opacity:.8;margin-left:4px}
+.cta{background:var(--red);border:0;color:#fff;font:600 24px Teko,Impact,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:8px 34px 6px;cursor:pointer;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%)}
+.cta:hover{background:#ff5c69}
+.ghost{background:transparent;border:1px solid var(--line);padding:7px 16px;cursor:pointer}
+.ghost:hover{border-color:var(--mut)}
+select,input{background:var(--panel2);border:1px solid var(--line);padding:7px 10px}
+.msg{color:var(--red);font-weight:600;margin:12px 0 0}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
+.log{list-style:none;margin:0;padding:0}
+.log li{background:var(--panel);border-left:3px solid var(--line);padding:8px 14px;margin-bottom:6px}
+.log li.w{border-left-color:var(--ok)}
+.log li.l{border-left-color:var(--red)}
+.log small{color:var(--mut)}
+details{background:var(--panel);padding:10px 16px;margin-top:18px}
+summary{cursor:pointer;font:600 20px Teko,Impact,sans-serif;letter-spacing:.06em}
+details li{margin:4px 0}
+.hint{color:var(--mut);margin:0}
+:focus-visible{outline:2px solid var(--ok);outline-offset:2px}
+.over{margin-top:16px;padding:14px 18px;background:var(--red);color:#fff;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.over b{font:700 34px/1 Teko,Impact,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.ad{display:grid;place-items:center;min-height:90px;margin:22px 0 0;border:1px dashed var(--line);color:var(--mut);text-decoration:none;position:relative;background:repeating-linear-gradient(135deg,transparent 0 10px,rgba(255,255,255,.02) 10px 20px)}
+.ad small{position:absolute;top:4px;left:8px;font-size:11px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Valo<b>locke</b></h1>
+<div id="app"></div>
+</div>
+<script>
+const RC={D:"#ff4655",I:"#17decf",C:"#a78bfa",S:"#f5c451"};
+const BASE="D:Jett,Reyna,Raze,Phoenix,Yoru,Neon,Iso,Waylay,Hush;I:Sova,Breach,Skye,KAY/O,Fade,Gekko,Tejo;C:Brimstone,Omen,Viper,Astra,Harbor,Clove;S:Sage,Cypher,Killjoy,Chamber,Deadlock,Vyse,Veto";
+const T={
+fr:{rD:"Duelliste",rI:"Initiateur",rC:"Contrôleur",rS:"Sentinelle",run:"Run",games:"Parties",wins:"Victoires",caps:"Captures",dead:"Agents morts",rel:"Agents libérés",
+overT:n=>`Run ${n} terminée`,overM:"Tous tes agents sont morts. Lance une nouvelle run pour recommencer.",
+rulesT:"Règles du défi",rules:["Tu pars avec 1 agent choisi parmi 3 tirés au hasard. Tu dois jouer tes agents.","Chaque partie est une occasion de capture : gagne la partie et tue un agent adverse pour le capturer.","L’équipe compte 4 places maximum.","Un agent non joué pendant 5 parties est libéré.","Un agent joué 4 parties d’affilée est bloqué pour la partie suivante (levé si toute l’équipe est bloquée).","Mode hardcore : une défaite avec un agent le tue pour la run. Il ne peut plus être joué ni recapturé. Quand l’équipe est vide, la run est terminée et tu peux en lancer une nouvelle."],
+startT:"Départ",startH:"Trois agents sont tirés au hasard. Tu en choisis un, c’est ton starter.",draw:"Tirer 3 agents",pickT:"Choisis ton starter",pick:"Choisir",
+overH:n=>`Run ${n} terminée`,bilan:(g,w,c)=>`Tous tes agents sont morts. Bilan : ${g} parties, ${w} victoires, ${c} captures.`,deadL:"Agents morts",next:n=>`Lancer la run ${n}`,undo:"Annuler la dernière partie",
+team:"Mon équipe",free:"Emplacement libre",blocked:"Bloqué",neglected:"Négligé",streak:"D’affilée",idle:"Non joué",rec:(w,g)=>`${w} V / ${g} parties`,
+rep:"Reporter une partie",played:"Agent joué",res:"Résultat",win:"Victoire",loss:"Défaite",kills:"Agents adverses tués",capL:"Capture (un agent non possédé parmi les tués)",nocap:"Aucun agent capturable sélectionné.",noCapBtn:"Ne pas capturer",full:"Équipe pleine : quel agent remplacer ?",none:"Aucun (capture perdue)",hard:p=>`Hardcore : ${p||"l’agent joué"} mourra à la validation.`,err:"Choisis l’agent joué et le résultat.",submit:"Valider la partie",blk:"bloqué",relTag:"libéré",
+pool:"Agents disponibles",grave:"Cimetière (morts, non recapturables)",addL:"Ajouter un nouvel agent",addPh:"Nom de l’agent",add:"Ajouter",
+hist:"Historique",hl:(g,w,p)=>`Partie ${g} : ${w?"victoire":"défaite"} avec ${p}`,killed:"Tués : ",nokill:"Aucun agent tué",rel2:"Libéré : ",died:"Mort : ",capOk:n=>`Capturé : ${n}`,capKo:n=>`Capture perdue : équipe pleine (${n})`,nogame:"Aucune partie reportée.",
+runs:"Runs précédentes",runL:(n,g,w,c)=>`Run ${n} : ${g} parties, ${w} victoires, ${c} captures`,deadR:"Morts : ",noneR:"aucun",alive:"Survivants : ",endRun:"Terminer la run",endC:"Confirmer : terminer la run",wipe:"Tout effacer",wipeC:"Confirmer : tout effacer",
+ad:"Publicité",adspace:"Espace publicitaire 728×90"},
+en:{rD:"Duelist",rI:"Initiator",rC:"Controller",rS:"Sentinel",run:"Run",games:"Games",wins:"Wins",caps:"Captures",dead:"Dead agents",rel:"Released agents",
+overT:n=>`Run ${n} over`,overM:"All your agents are dead. Start a new run to try again.",
+rulesT:"Challenge rules",rules:["You start with 1 agent picked from 3 random ones. You must play your agents.","Every game is a capture chance: win the game and kill an enemy agent to capture it.","The team has 4 slots at most.","An agent not played for 5 games is released.","An agent played 4 games in a row is blocked for the next game (lifted if the whole team is blocked).","Hardcore mode: a loss with an agent kills it for the run. It can no longer be played or recaptured. When the team is empty, the run is over and you can start a new one."],
+startT:"Start",startH:"Three agents are drawn at random. Pick one as your starter.",draw:"Draw 3 agents",pickT:"Pick your starter",pick:"Pick",
+overH:n=>`Run ${n} over`,bilan:(g,w,c)=>`All your agents are dead. Summary: ${g} games, ${w} wins, ${c} captures.`,deadL:"Dead agents",next:n=>`Start run ${n}`,undo:"Undo last game",
+team:"My team",free:"Free slot",blocked:"Blocked",neglected:"Neglected",streak:"In a row",idle:"Not played",rec:(w,g)=>`${w} W / ${g} games`,
+rep:"Report a game",played:"Agent played",res:"Result",win:"Win",loss:"Loss",kills:"Enemy agents killed",capL:"Capture (one killed agent you don’t own)",nocap:"No capturable agent selected.",noCapBtn:"Don’t capture",full:"Team full: which agent to replace?",none:"None (capture lost)",hard:p=>`Hardcore: ${p||"the agent played"} will die when you submit.`,err:"Pick the agent played and the result.",submit:"Submit game",blk:"blocked",relTag:"released",
+pool:"Available agents",grave:"Graveyard (dead, can’t be recaptured)",addL:"Add a new agent",addPh:"Agent name",add:"Add",
+hist:"History",hl:(g,w,p)=>`Game ${g}: ${w?"win":"loss"} with ${p}`,killed:"Killed: ",nokill:"No agent killed",rel2:"Released: ",died:"Died: ",capOk:n=>`Captured: ${n}`,capKo:n=>`Capture lost: team full (${n})`,nogame:"No game reported yet.",
+runs:"Previous runs",runL:(n,g,w,c)=>`Run ${n}: ${g} games, ${w} wins, ${c} captures`,deadR:"Dead: ",noneR:"none",alive:"Survivors: ",endRun:"End run",endC:"Confirm: end run",wipe:"Erase everything",wipeC:"Confirm: erase everything",
+ad:"Advertisement",adspace:"Ad space 728×90"},
+es:{rD:"Duelista",rI:"Iniciador",rC:"Controlador",rS:"Centinela",run:"Run",games:"Partidas",wins:"Victorias",caps:"Capturas",dead:"Agentes muertos",rel:"Agentes liberados",
+overT:n=>`Run ${n} terminada`,overM:"Todos tus agentes han muerto. Empieza una nueva run para volver a intentarlo.",
+rulesT:"Reglas del desafío",rules:["Empiezas con 1 agente elegido entre 3 al azar. Tienes que jugar con tus agentes.","Cada partida es una oportunidad de captura: gana la partida y mata a un agente enemigo para capturarlo.","El equipo tiene 4 plazas como máximo.","Un agente que no se juega durante 5 partidas queda liberado.","Un agente jugado 4 partidas seguidas queda bloqueado en la siguiente (se levanta si todo el equipo está bloqueado).","Modo hardcore: una derrota con un agente lo mata durante la run. Ya no puede jugarse ni recapturarse. Cuando el equipo está vacío, la run termina y puedes empezar otra."],
+startT:"Inicio",startH:"Se sortean tres agentes al azar. Elige uno como inicial.",draw:"Sortear 3 agentes",pickT:"Elige tu agente inicial",pick:"Elegir",
+overH:n=>`Run ${n} terminada`,bilan:(g,w,c)=>`Todos tus agentes han muerto. Resumen: ${g} partidas, ${w} victorias, ${c} capturas.`,deadL:"Agentes muertos",next:n=>`Empezar la run ${n}`,undo:"Deshacer la última partida",
+team:"Mi equipo",free:"Plaza libre",blocked:"Bloqueado",neglected:"Descuidado",streak:"Seguidas",idle:"Sin jugar",rec:(w,g)=>`${w} V / ${g} partidas`,
+rep:"Registrar una partida",played:"Agente jugado",res:"Resultado",win:"Victoria",loss:"Derrota",kills:"Agentes enemigos eliminados",capL:"Captura (un agente eliminado que no tengas)",nocap:"Ningún agente capturable seleccionado.",noCapBtn:"No capturar",full:"Equipo completo: ¿qué agente reemplazar?",none:"Ninguno (captura perdida)",hard:p=>`Hardcore: ${p||"el agente jugado"} morirá al validar.`,err:"Elige el agente jugado y el resultado.",submit:"Validar partida",blk:"bloqueado",relTag:"liberado",
+pool:"Agentes disponibles",grave:"Cementerio (muertos, no recapturables)",addL:"Añadir un nuevo agente",addPh:"Nombre del agente",add:"Añadir",
+hist:"Historial",hl:(g,w,p)=>`Partida ${g}: ${w?"victoria":"derrota"} con ${p}`,killed:"Eliminados: ",nokill:"Ningún agente eliminado",rel2:"Liberado: ",died:"Muerto: ",capOk:n=>`Capturado: ${n}`,capKo:n=>`Captura perdida: equipo completo (${n})`,nogame:"Ninguna partida registrada.",
+runs:"Runs anteriores",runL:(n,g,w,c)=>`Run ${n}: ${g} partidas, ${w} victorias, ${c} capturas`,deadR:"Muertos: ",noneR:"ninguno",alive:"Supervivientes: ",endRun:"Terminar la run",endC:"Confirmar: terminar la run",wipe:"Borrarlo todo",wipeC:"Confirmar: borrarlo todo",
+ad:"Publicidad",adspace:"Espacio publicitario 728×90"},
+de:{rD:"Duellant",rI:"Initiator",rC:"Controller",rS:"Wächter",run:"Run",games:"Spiele",wins:"Siege",caps:"Fänge",dead:"Tote Agenten",rel:"Freigelassene Agenten",
+overT:n=>`Run ${n} beendet`,overM:"Alle deine Agenten sind tot. Starte einen neuen Run, um es erneut zu versuchen.",
+rulesT:"Regeln der Challenge",rules:["Du startest mit 1 Agenten, den du aus 3 zufälligen auswählst. Du musst deine Agenten spielen.","Jedes Spiel ist eine Chance auf einen Fang: Gewinne das Spiel und töte einen gegnerischen Agenten, um ihn zu fangen.","Das Team hat maximal 4 Plätze.","Ein Agent, der 5 Spiele lang nicht gespielt wird, wird freigelassen.","Ein Agent, der 4 Spiele in Folge gespielt wurde, ist für das nächste Spiel gesperrt (aufgehoben, wenn das ganze Team gesperrt ist).","Hardcore-Modus: Eine Niederlage mit einem Agenten tötet ihn für den Run. Er kann weder gespielt noch erneut gefangen werden. Ist das Team leer, ist der Run beendet und du kannst einen neuen starten."],
+startT:"Start",startH:"Drei Agenten werden zufällig gezogen. Wähle einen als Starter.",draw:"3 Agenten ziehen",pickT:"Wähle deinen Starter",pick:"Wählen",
+overH:n=>`Run ${n} beendet`,bilan:(g,w,c)=>`Alle deine Agenten sind tot. Bilanz: ${g} Spiele, ${w} Siege, ${c} Fänge.`,deadL:"Tote Agenten",next:n=>`Run ${n} starten`,undo:"Letztes Spiel rückgängig machen",
+team:"Mein Team",free:"Freier Platz",blocked:"Gesperrt",neglected:"Vernachlässigt",streak:"In Folge",idle:"Nicht gespielt",rec:(w,g)=>`${w} S / ${g} Spiele`,
+rep:"Spiel eintragen",played:"Gespielter Agent",res:"Ergebnis",win:"Sieg",loss:"Niederlage",kills:"Getötete gegnerische Agenten",capL:"Fang (ein getöteter Agent, den du nicht besitzt)",nocap:"Kein fangbarer Agent ausgewählt.",noCapBtn:"Nicht fangen",full:"Team voll: Welchen Agenten ersetzen?",none:"Keinen (Fang verloren)",hard:p=>`Hardcore: ${p||"der gespielte Agent"} stirbt beim Bestätigen.`,err:"Wähle den gespielten Agenten und das Ergebnis.",submit:"Spiel bestätigen",blk:"gesperrt",relTag:"freigelassen",
+pool:"Verfügbare Agenten",grave:"Friedhof (tot, nicht erneut fangbar)",addL:"Neuen Agenten hinzufügen",addPh:"Name des Agenten",add:"Hinzufügen",
+hist:"Verlauf",hl:(g,w,p)=>`Spiel ${g}: ${w?"Sieg":"Niederlage"} mit ${p}`,killed:"Getötet: ",nokill:"Kein Agent getötet",rel2:"Freigelassen: ",died:"Gestorben: ",capOk:n=>`Gefangen: ${n}`,capKo:n=>`Fang verloren: Team voll (${n})`,nogame:"Noch kein Spiel eingetragen.",
+runs:"Frühere Runs",runL:(n,g,w,c)=>`Run ${n}: ${g} Spiele, ${w} Siege, ${c} Fänge`,deadR:"Tot: ",noneR:"keine",alive:"Überlebende: ",endRun:"Run beenden",endC:"Bestätigen: Run beenden",wipe:"Alles löschen",wipeC:"Bestätigen: alles löschen",
+ad:"Werbung",adspace:"Werbefläche 728×90"}};
+let lang=(()=>{try{const s=localStorage.getItem("nzv_lang");if(s&&T[s])return s}catch(e){}const n=(navigator.language||"en").slice(0,2).toLowerCase();return T[n]?n:"en"})();
+const t=(k,...a)=>{const s=T[lang][k];return typeof s==="function"?s(...a):s};
+const ADS={top:{t:"",h:""},mid:{t:"",h:""},foot:{t:"",h:""}};
+const ad=k=>{const a=ADS[k],tg=a.h?"a":"div",at=a.h?` href="${a.h}" target="_blank" rel="noopener sponsored"`:"";return `<${tg} class="ad"${at}><small>${t("ad")}</small>${a.t||t("adspace")}</${tg}>`};
+const fresh=()=>({run:1,runs:[],over:false,dead:[],draft:null,team:[],released:[],custom:[],log:[],games:0,wins:0,caps:0,prev:null});
+let S;try{S={...fresh(),...(JSON.parse(localStorage.getItem("nzv"))||{})}}catch(e){S=fresh()}
+let ALL=[];
+const nsel=()=>({played:null,res:null,kills:[],cap:null,rep:"",err:false,confirm:false});
+let sel=nsel();
+const save=()=>{try{localStorage.setItem("nzv",JSON.stringify(S))}catch(e){}};
+function buildAll(){ALL=[];BASE.split(";").forEach(g=>{const[r,l]=g.split(":");l.split(",").forEach(n=>ALL.push({n,r}))});S.custom.forEach(c=>ALL.push(c))}
+const info=n=>ALL.find(a=>a.n===n)||{n,r:"D"};
+const col=n=>RC[info(n).r];
+const rn=n=>t("r"+info(n).r);
+const inTeam=n=>S.team.some(x=>x.name===n);
+const mk=n=>({name:n,streak:0,idle:0,blocked:false,games:0,wins:0});
+const playable=x=>!x.blocked||S.team.every(y=>y.blocked);
+const pips=(n,max,cls)=>`<div class="pips ${cls}">${Array.from({length:max},(_,i)=>`<i class="${i<n?"on":""}"></i>`).join("")}</div>`;
+
+function head(){return `<div class="lg">${Object.keys(T).map(l=>`<button class="ghost ${l===lang?"on":""}" data-a="lang" data-n="${l}">${l.toUpperCase()}</button>`).join("")}</div>
+<div class="stats"><div class="st"><b>${S.run}</b><span>${t("run")}</span></div><div class="st"><b>${S.games}</b><span>${t("games")}</span></div><div class="st"><b>${S.wins}</b><span>${t("wins")}</span></div><div class="st"><b>${S.caps}</b><span>${t("caps")}</span></div><div class="st"><b>${S.dead.length}</b><span>${t("dead")}</span></div><div class="st"><b>${S.released.length}</b><span>${t("rel")}</span></div></div>
+${S.over?`<div class="over"><b>${t("overT",S.run)}</b><span>${t("overM")}</span></div>`:""}<details><summary>${t("rulesT")}</summary><ul>${t("rules").map(r=>`<li>${r}</li>`).join("")}</ul></details>`}
+
+function start(){
+ if(S.over)return overScr();
+ if(!S.draft)return `<h2>${t("startT")}</h2><div class="panel"><p class="hint">${t("startH")}</p><div class="acts"><button class="cta" data-a="draw">${t("draw")}</button></div></div>`;
+ return `<h2>${t("pickT")}</h2><div class="grid">${S.draft.map(n=>`<div class="card cut" style="--c:${col(n)}"><div class="nm">${n}</div><div class="role">${rn(n)}</div><div class="acts"><button class="cta" data-a="pick" data-n="${n}">${t("pick")}</button></div></div>`).join("")}</div>`}
+
+function overScr(){return `<h2>${t("overH",S.run)}</h2><div class="panel"><p class="hint">${t("bilan",S.games,S.wins,S.caps)}</p><div class="lbl">${t("deadL")}</div><div class="chips">${S.dead.map(n=>`<span class="chip" style="--c:${col(n)};cursor:default">${n}</span>`).join("")}</div><div class="acts"><button class="cta" data-a="newrun">${t("next",S.run+1)}</button>${S.prev?`<button class="ghost" data-a="undo">${t("undo")}</button>`:""}</div></div>`}
+function newRun(){if(S.games>0)S.runs.push({n:S.run,games:S.games,wins:S.wins,caps:S.caps,dead:S.dead,alive:S.team.map(x=>x.name)});
+ S={...S,run:S.run+1,over:false,dead:[],draft:null,team:[],released:[],log:[],games:0,wins:0,caps:0,prev:null};sel=nsel()}
+
+function team(){
+ let h=`<h2>${t("team")} <span class="d" style="color:var(--mut)">${S.team.length}/4</span></h2><div class="grid">`;
+ for(let i=0;i<4;i++){const x=S.team[i];
+  if(!x){h+=`<div class="card empty">${t("free")}</div>`;continue}
+  const tag=x.blocked?`<span class="tag">${t("blocked")}</span>`:x.idle>=3?`<span class="tag w">${t("neglected")}</span>`:"";
+  h+=`<div class="card cut" style="--c:${col(x.name)}">${tag}<div class="nm">${x.name}</div><div class="role">${rn(x.name)}</div>
+  <div class="row"><span>${t("streak")}</span>${pips(x.streak,4,"b w a")}</div>
+  <div class="row"><span>${t("idle")}</span>${pips(x.idle,5,"a")}</div>
+  <div class="row"><span>${t("rec",x.wins,x.games)}</span></div></div>`}
+ return h+"</div>"}
+
+function report(){
+ const W=sel.res==="W";
+ const caps=sel.kills.filter(n=>!inTeam(n)&&!S.dead.includes(n));
+ let h=`<h2>${t("rep")}</h2><div class="panel"><div class="lbl">${t("played")}</div><div class="chips">${S.team.map(x=>`<button class="chip ${sel.played===x.name?"on":""}" style="--c:${col(x.name)}" data-a="play" data-n="${x.name}" ${playable(x)?"":"disabled"}>${x.name}${x.blocked&&playable(x)?`<small>${t("blk")}</small>`:""}</button>`).join("")}</div>
+ <div class="lbl">${t("res")}</div><div class="chips"><button class="chip ok ${W?"on":""}" data-a="res" data-n="W">${t("win")}</button><button class="chip ${sel.res==="L"?"on":""}" data-a="res" data-n="L">${t("loss")}</button></div>
+ <div class="lbl">${t("kills")}</div><div class="chips">${ALL.map(a=>`<button class="chip ${sel.kills.includes(a.n)?"on":""} ${inTeam(a.n)||S.dead.includes(a.n)?"own":""}" style="--c:${RC[a.r]}" data-a="kill" data-n="${a.n}">${a.n}</button>`).join("")}</div>`;
+ if(W){h+=`<div class="lbl">${t("capL")}</div>`;
+  if(!caps.length)h+=`<p class="hint">${t("nocap")}</p>`;
+  else h+=`<div class="chips">${caps.map(n=>`<button class="chip ok ${sel.cap===n?"on":""}" style="--c:${col(n)}" data-a="cap" data-n="${n}">${n}${S.released.includes(n)?`<small>${t("relTag")}</small>`:""}</button>`).join("")}<button class="chip ${sel.cap===null?"on":""}" data-a="cap" data-n="">${t("noCapBtn")}</button></div>`;
+  if(sel.cap&&S.team.length>=4)h+=`<div class="lbl">${t("full")}</div><select id="rep"><option value="">${t("none")}</option>${S.team.map(x=>`<option value="${x.name}" ${sel.rep===x.name?"selected":""}>${x.name}</option>`).join("")}</select>`}
+ else if(sel.res==="L")h+=`<p class="msg">${t("hard",sel.played)}</p>`;
+ if(sel.err)h+=`<p class="msg">${t("err")}</p>`;
+ h+=`<div class="acts"><button class="cta" data-a="submit">${t("submit")}</button>${S.prev?`<button class="ghost" data-a="undo">${t("undo")}</button>`:""}</div></div>`;
+ return h}
+
+function pool(){
+ const av=ALL.filter(a=>!inTeam(a.n)&&!S.dead.includes(a.n));
+ return `<h2>${t("pool")} <span class="d" style="color:var(--mut)">${av.length}</span></h2><div class="panel"><div class="chips">${av.map(a=>`<span class="chip" style="--c:${RC[a.r]};cursor:default">${a.n}${S.released.includes(a.n)?`<small>${t("relTag")}</small>`:""}</span>`).join("")}</div>
+ ${S.dead.length?`<div class="lbl">${t("grave")}</div><div class="chips">${S.dead.map(n=>`<span class="chip own" style="--c:${col(n)};cursor:default">${n}</span>`).join("")}</div>`:""}<div class="lbl">${t("addL")}</div><div class="chips"><input id="cn" placeholder="${t("addPh")}" maxlength="20"><select id="cr">${Object.keys(RC).map(k=>`<option value="${k}">${t("r"+k)}</option>`).join("")}</select><button class="ghost" data-a="add">${t("add")}</button></div></div>`}
+
+function logLine(l){
+ const c=typeof l.c==="string"?l.c:l.c?(l.c.ok?t("capOk",l.c.n):t("capKo",l.c.n)):"";
+ return `<li class="${l.w?"w":"l"}"><b>${t("hl",l.g,l.w,l.p)}</b><br><small>${l.k.length?t("killed")+l.k.join(", "):t("nokill")}${c?" · "+c:""}${l.r.length?" · "+t("rel2")+l.r.join(", "):""}${l.d?" · "+t("died")+l.d:""}</small></li>`}
+function history(){
+ return `<h2>${t("hist")}</h2>${S.log.length?`<ul class="log">${S.log.slice().reverse().slice(0,30).map(logLine).join("")}</ul>`:`<p class="hint">${t("nogame")}</p>`}
+ ${S.runs.length?`<h2>${t("runs")}</h2><ul class="log">${S.runs.slice().reverse().map(r=>`<li><b>${t("runL",r.n,r.games,r.wins,r.caps)}</b><br><small>${t("deadR")}${r.dead.length?r.dead.join(", "):t("noneR")}${r.alive.length?" · "+t("alive")+r.alive.join(", "):""}</small></li>`).join("")}</ul>`:""}
+ <div class="acts"><button class="ghost" data-a="newrun">${sel.confirm==="run"?t("endC"):t("endRun")}</button><button class="ghost" data-a="wipe">${sel.confirm==="wipe"?t("wipeC"):t("wipe")}</button></div>`}
+
+function render(){buildAll();document.documentElement.lang=lang;
+ document.getElementById("app").innerHTML=head()+ad("top")+(S.team.length?team()+report()+ad("mid")+pool()+history():start()+history())+ad("foot");save()}
+
+function submit(){
+ if(!sel.played||!sel.res){sel.err=true;return}
+ const W=sel.res==="W";
+ S.prev=JSON.stringify({...S,prev:null});
+ S.games++;if(W)S.wins++;
+ S.team.forEach(x=>{if(x.name===sel.played){x.streak++;x.idle=0;x.games++;if(W)x.wins++}else{x.streak=0;x.blocked=false;x.idle++}});
+ const p=S.team.find(x=>x.name===sel.played);if(p.streak>=4)p.blocked=true;
+ let died=null;
+ if(!W){died=p.name;S.dead.push(p.name);S.team=S.team.filter(x=>x!==p)}
+ const rel=[];
+ S.team=S.team.filter(x=>{if(x.idle>=5){if(!S.released.includes(x.name))S.released.push(x.name);rel.push(x.name);return false}return true});
+ let c=null;
+ if(W&&sel.cap&&!inTeam(sel.cap)&&!S.dead.includes(sel.cap)){
+  let ok=S.team.length<4;
+  if(!ok&&sel.rep&&inTeam(sel.rep)){S.team=S.team.filter(x=>x.name!==sel.rep);if(!S.released.includes(sel.rep))S.released.push(sel.rep);rel.push(sel.rep);ok=true}
+  if(ok){S.team.push(mk(sel.cap));S.released=S.released.filter(n=>n!==sel.cap);S.caps++}
+  c={ok,n:sel.cap}}
+ S.log.push({g:S.games,p:sel.played,w:W,k:sel.kills,c,r:rel,d:died});
+ if(!S.team.length)S.over=true;
+ sel=nsel()}
+
+document.getElementById("app").addEventListener("click",e=>{
+ const b=e.target.closest("[data-a]");if(!b)return;
+ const a=b.dataset.a,n=b.dataset.n;
+ if(a!=="newrun"&&a!=="wipe")sel.confirm=false;
+ if(a==="lang"){lang=n;try{localStorage.setItem("nzv_lang",n)}catch(x){}}
+ else if(a==="draw"){S.draft=ALL.map(x=>x.n).sort(()=>Math.random()-.5).slice(0,3)}
+ else if(a==="pick"){S.team=[mk(n)];S.draft=null}
+ else if(a==="play"){sel.played=n;sel.err=false}
+ else if(a==="res"){sel.res=n;if(n==="L")sel.cap=null;sel.err=false}
+ else if(a==="kill"){const i=sel.kills.indexOf(n);if(i>=0){sel.kills.splice(i,1);if(sel.cap===n)sel.cap=null}else sel.kills.push(n)}
+ else if(a==="cap"){sel.cap=n||null;sel.rep=""}
+ else if(a==="submit")submit();
+ else if(a==="undo"){if(S.prev)S=JSON.parse(S.prev)}
+ else if(a==="add"){const v=document.getElementById("cn").value.replace(/[<>&"]/g,"").trim();if(v&&!ALL.some(x=>x.n.toLowerCase()===v.toLowerCase()))S.custom.push({n:v,r:document.getElementById("cr").value})}
+ else if(a==="newrun"){if(S.over||sel.confirm==="run")newRun();else sel.confirm="run"}
+ else if(a==="wipe"){if(sel.confirm==="wipe"){S=fresh();sel=nsel()}else sel.confirm="wipe"}
+ render()});
+document.getElementById("app").addEventListener("change",e=>{if(e.target.id==="rep")sel.rep=e.target.value});
+render();
+</script>
+</body>
+</html>
